@@ -1,0 +1,23 @@
+<form [formGroup]="form" (ngSubmit)="salvar()">
+    <label for="">Nome completo: </label>
+    <input type="text" formControlName="nome">
+    <br>
+
+    <label for="">Email: </label>
+    <input type="text" formControlName="email">
+    <br>
+
+    <label for="">Senha</label>
+    <input type="text" formControlName="senha">
+    <br>
+
+    <label for="">Confirmar senha: </label>
+    <input type="text" formControlName="confirmaSenha">
+    <br>
+
+    <label for="">Data de nascimento: </label>
+    <input type="date" name="" id="">
+    <br>
+
+    <button type="submit" [disabled]="getSalvarDisabled()">Salvar</button>
+</form>
