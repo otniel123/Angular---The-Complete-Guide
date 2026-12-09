@@ -1,0 +1,30 @@
+<form action="">
+    <label for="">Nome: </label>
+    <input type="text">
+    <br>
+
+    <label for="">Email: </label>
+    <input type="text">
+    <br>
+
+    <label for="">Cargo: </label>
+    <input type="text">
+    <br>
+
+    <label>Experiencias: </label>
+    @for (exp of experiencias.controls; track $index) {
+        <div [formGroupName]="$index">
+            <input formControlName="empresa" placeholder="Empresa">
+
+            <input formControlName="cargoExercido" placeholder="Cargo exercido">
+
+            <input type="date" formControlName="dataInicio">
+
+            <input type="date" formControlName="dataTermino">
+
+            <button type="button" (click)="removerExperiencia($index)">Remover experiencia</button>
+        </div>
+    }
+
+    <button type="button" (click)="adicionarExperiencia()">Adicionar Experiencia</button>
+</form>
