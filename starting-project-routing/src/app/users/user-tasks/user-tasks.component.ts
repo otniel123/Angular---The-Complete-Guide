@@ -19,7 +19,7 @@ export class UserTasksComponent implements OnInit{
   // userName = computed(() => this.usersService.users.find(u => u.id === this.userId())?.name);
 
   ngOnInit(): void {
-    console.log(this.activetedRoute)
+    console.log(this.activetedRoute.snapshot.paramMap)
     const subscription = this.activetedRoute.paramMap.subscribe({
       next: (paramMap) =>{
         this.userName = this.usersService.users.find(u => u.id === paramMap.get('userId'))?.name || '';
