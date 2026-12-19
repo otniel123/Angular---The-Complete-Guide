@@ -12,6 +12,7 @@ import { ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
 export class UserTasksComponent implements OnInit{
   // userId = input.required<string>();
   userName = '';
+  message = input.required<string>();
   private usersService = inject(UsersService);
   private activetedRoute = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef)
@@ -19,6 +20,7 @@ export class UserTasksComponent implements OnInit{
   // userName = computed(() => this.usersService.users.find(u => u.id === this.userId())?.name);
 
   ngOnInit(): void {
+    console.log('Input Data: ' + this.message())
     console.log(this.activetedRoute.snapshot.paramMap)
     const subscription = this.activetedRoute.paramMap.subscribe({
       next: (paramMap) =>{
