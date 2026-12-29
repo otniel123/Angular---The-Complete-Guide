@@ -18,6 +18,9 @@ export const userRoutes: Routes = [
         component: UserDetails,
         children:[
             {path: 'edit', component: EditUser}
-        ]
+        ],
+        data: {
+            section: 'users'
+        }
     }
 ]
