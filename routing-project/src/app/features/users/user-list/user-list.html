@@ -2,6 +2,6 @@
 <h1>Lista de usuários:</h1>
 <a routerLink="." [queryParams]="{ order : order()}" (click)="onClickOrderButton()">Ordenar</a> <br> <br>
 @for (user of users; track user.userId) {
-    <a [routerLink]="['../' + user.userId]">{{user.userName}}</a>
+    <a [routerLink]="['../' + user.userId]" [queryParams]="{tab: 'orders'}">{{user.userName}}</a>
     <br/>
 }

@@ -18,7 +18,7 @@ export class UserDetails implements OnInit{
 
   ngOnInit(): void {
     
-    const subscription = this.route.paramMap.subscribe(params =>{
+    const subscriptionParamMap = this.route.paramMap.subscribe(params =>{
       const id = params.get('userId')
       this.selectedUser = this.users.filter(u => {
         return u.userId === id
@@ -28,6 +28,9 @@ export class UserDetails implements OnInit{
       console.log(this.users)
     })
 
-    this.destroyRef.onDestroy(() => subscription.unsubscribe());
+    const tab = this.route.snapshot.queryParams['tab'];
+    console.log("queryParam tab com snapshot: " + tab)
+
+    this.destroyRef.onDestroy(() => subscriptionParamMap.unsubscribe());
   }
 }
