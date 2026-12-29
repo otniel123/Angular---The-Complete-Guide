@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   styleUrl: './edit-user.css',
   templateUrl: './edit-user.html',
 })
-export class EditUser {}
+export class EditUser {
+  userId = input.required();
+  section = input();
+  mode = input.required();
+}
