@@ -23,6 +23,7 @@ export class UserDetails implements OnInit{
   userId = input.required();
   section = input.required();
   tab = input();
+  user = input.required<User>();
 
   ngOnInit(): void {
 
@@ -35,6 +36,7 @@ export class UserDetails implements OnInit{
     console.log("UserId: " + this.userId());
     console.log("Section: " + this.section());
     console.log("Tab: " + this.tab())
+    console.log("User atraves do resolver: " + this.user().userName)
     
     // const subscriptionParamMap = this.route.paramMap.subscribe(params =>{
     //   const id = params.get('userId')

@@ -3,6 +3,7 @@ import { UserList } from "./user-list/user-list";
 import { NewUser } from "./new-user/new-user";
 import { UserDetails } from "./user-details/user-details";
 import { EditUser } from "./edit-user/edit-user";
+import { userResolver, userTitleResolver } from "./user.resolver";
 
 export const userRoutes: Routes = [
     {
@@ -24,9 +25,14 @@ export const userRoutes: Routes = [
             },
             
         ],
+        resolve: {
+            user: userResolver
+        },
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange',
         data: {
             section: 'users',
             permissions: ['read', 'edit']
-        }
+        },
+        title: userTitleResolver
     }
 ]
