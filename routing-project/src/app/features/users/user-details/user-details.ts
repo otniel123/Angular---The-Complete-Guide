@@ -1,8 +1,9 @@
-import { Component, computed, DestroyRef, inject, input, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { UserService } from '../user.service';
 import { User } from '../user.interface';
 import { required } from '@angular/forms/signals';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [RouterOutlet],
@@ -14,6 +15,7 @@ export class UserDetails implements OnInit{
   private route = inject(ActivatedRoute)
   private destroyRef = inject(DestroyRef)
   private userService = inject(UserService)
+  private permissions = signal('');
   users = this.userService.users;
   selectedUser = computed(() =>
     this.users.find(u => u.userId === this.userId())
@@ -23,6 +25,12 @@ export class UserDetails implements OnInit{
   tab = input();
 
   ngOnInit(): void {
+
+    const subscriptionData = this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      console.log("Parametros do data: " + params['permissions'] + " Section co subscription: " + params['section'])
+      this.permissions.set(params['permissions'])
+      console.log("Estado do componente permissions: " + this.permissions())
+    })
 
     console.log("UserId: " + this.userId());
     console.log("Section: " + this.section());

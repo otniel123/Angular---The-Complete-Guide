@@ -25,7 +25,8 @@ export const userRoutes: Routes = [
             
         ],
         data: {
-            section: 'users'
+            section: 'users',
+            permissions: ['read', 'edit']
         }
     }
 ]
