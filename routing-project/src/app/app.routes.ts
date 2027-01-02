@@ -4,6 +4,8 @@ import { Users } from './features/users/user/users';
 import { NotFound } from './shared/not-found/not-found';
 import { userRoutes } from './features/users/users.routes';
 import { Reports } from './features/reports/reports';
+import { authGuardChild, authGuardGuard, hasRole } from './sec/auth-guard';
+import { UserDetails } from './features/users/user-details/user-details';
 
 export const routes: Routes = [
     {
@@ -14,12 +16,15 @@ export const routes: Routes = [
     {
         path: 'dashboard',
         component: Dashboard,
-        title: 'Dashboard | CoreOne'
+        title: 'Dashboard | CoreOne',
+        canActivate: [authGuardGuard]
     },
     {
         path: 'users',
         component: Users,
-        children: userRoutes
+        children: userRoutes,
+        canActivate: [authGuardGuard],
+        canActivateChild: [authGuardChild]
     },
     {
         path: 'reports',
@@ -28,7 +33,17 @@ export const routes: Routes = [
             title: 'Relatórios',
             description: 'Central de relatórios do CoreOne',
             permissions: ['read', 'export']
-        }
+        },
+        canActivate: [authGuardGuard]
+    },
+    {
+        path: 'admin',
+        component: Dashboard,
+        canMatch: [hasRole]
+    },
+    {
+        path: 'admin',
+        component: UserDetails
     },
     {
         path: '**',

@@ -4,6 +4,7 @@ import { NewUser } from "./new-user/new-user";
 import { UserDetails } from "./user-details/user-details";
 import { EditUser } from "./edit-user/edit-user";
 import { userResolver, userTitleResolver } from "./user.resolver";
+import { unsavedChangesGuard } from "../../guards/unsaved-changes-guard";
 
 export const userRoutes: Routes = [
     {
@@ -21,7 +22,7 @@ export const userRoutes: Routes = [
             {path: 'edit', component: EditUser,
                 data: {
                     mode: 'edit'
-                }
+                }, canDeactivate: [unsavedChangesGuard]
             },
             
         ],

@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
+import { CanComponentDeactivate } from '../../../guards/unsaved-changes-guard';
 
 @Component({
   imports: [],
@@ -6,8 +7,16 @@ import { Component, input } from '@angular/core';
   styleUrl: './edit-user.css',
   templateUrl: './edit-user.html',
 })
-export class EditUser {
+export class EditUser implements CanComponentDeactivate {
   userId = input.required();
+  hasUnsavedChanges = signal<boolean>(false);
   section = input();
   mode = input.required();
+
+  canDeactivate(){
+    if(this.hasUnsavedChanges()){
+      return confirm('Existem alterações não salvas. Deseja sair?')
+    }
+    return true;
+  }
 }
